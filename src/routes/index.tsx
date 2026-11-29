@@ -278,9 +278,7 @@ function Index() {
             <Clock className="h-5 w-5 text-caramel" />
             <h2 className="mt-3 font-serif text-2xl font-medium text-foreground">Opening Hours</h2>
             <p className="mt-2 text-base font-medium text-primary">{CAFE_INFO.hours}</p>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Fictional demonstration schedule for the Rajpur Road concept.
-            </p>
+            <p className="mt-2 text-xs text-muted-foreground">{"\n"}</p>
           </div>
           <div className="rounded-md border border-border bg-card p-8">
             <MapPin className="h-5 w-5 text-caramel" />

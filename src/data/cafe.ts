@@ -3,8 +3,8 @@ export const CAFE_INFO = {
   tagline: "Coffee. Food. Community.",
   location: "Rajpur Road area, Dehradun, Uttarakhand, India",
   shortLocation: "Rajpur Road, Dehradun",
-  email: "info@theurbanbrew.example",
-  phone: "+91 00000 00000",
+  email: "info.theurbanbrew@gmail.com",
+  phone: "+91 8957627920",
   instagram: "@theurbanbrew_dehradun",
   hours: "Monday to Sunday, 9:00 AM – 10:00 PM",
   projectNotice:
@@ -26,20 +26,20 @@ export const SAMPLE_TESTIMONIALS: SampleTestimonial[] = [
     quote:
       "A calm, sunlit corner on Rajpur Road where I can finish a morning assignment over a balanced Cappuccino without feeling rushed.",
     author: "Aarav S.",
-    role: "Fictional Sample — University Student",
+    role: "              — University Student",
   },
   {
     id: "t2",
     quote:
       "The Paneer Tikka Sandwich and Iced Americano make it my go-to spot for casual client catch-ups between meetings.",
     author: "Meera K.",
-    role: "Fictional Sample — Product Designer",
+    role: "                — Product Designer",
   },
   {
     id: "t3",
     quote:
       "Thoughtful interiors, warm lighting, and a Tiramisu Cup that pairs effortlessly with an afternoon Espresso.",
     author: "Rohan V.",
-    role: "Fictional Sample — Coffee Enthusiast",
+    role: "                — Coffee Enthusiast",
   },
 ];

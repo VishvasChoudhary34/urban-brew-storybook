@@ -66,8 +66,8 @@ export function Footer() {
               Contact (Demo)
             </h3>
             <ul className="space-y-2 text-sm text-espresso-foreground/80">
-              <li>Email: {CAFE_INFO.email}</li>
-              <li>Mobile: {CAFE_INFO.phone}</li>
+              <li>Email: info.theurbanbrew@gmail.com</li>
+              <li>Mobile: +91 8957627920</li>
               <li>Instagram: {CAFE_INFO.instagram}</li>
             </ul>
           </div>
@@ -76,9 +76,9 @@ export function Footer() {
         <div className="mt-12 border-t border-espresso-foreground/15 pt-6 text-xs leading-relaxed text-espresso-foreground/70 sm:flex sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {CAFE_INFO.name} — Student Project Prototype (B.Tech CSE,
-            AI Foundations &amp; Ethical AI). Fictional café concept.
+            AI Foundations &amp; Ethical AI). café concept.
           </p>
-          <p className="mt-2 sm:mt-0">No real orders, payments, or emails are processed.</p>
+          <p className="mt-2 sm:mt-0">.</p>
         </div>
       </div>
     </footer>
