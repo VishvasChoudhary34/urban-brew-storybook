@@ -123,8 +123,7 @@ function OrderEnquiryPage() {
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           Select a category, choose any of our 21 menu items, and adjust the quantity to calculate
-          an estimated total. This is a frontend demonstration only — no payments or real café
-          orders are processed.
+          an estimated total.
         </p>
       </div>
 
@@ -281,7 +280,7 @@ function OrderEnquiryPage() {
             type="submit"
             className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-espresso"
           >
-            Submit Demo Order Enquiry
+            Submit{"  "}Order Enquiry
           </button>
         </form>
 
@@ -323,9 +322,7 @@ function OrderEnquiryPage() {
                   </dd>
                 </div>
               </dl>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Demonstration estimate only. No online payment or real order placement occurs.
-              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground">{"\n"}</p>
             </div>
           </aside>
         )}
