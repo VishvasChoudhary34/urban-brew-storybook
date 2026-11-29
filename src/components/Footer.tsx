@@ -58,7 +58,7 @@ export function Footer() {
               {CAFE_INFO.location}
             </p>
             <p className="text-sm text-espresso-foreground/80">{CAFE_INFO.hours}</p>
-            <p className="text-xs text-caramel/90">Fictional demonstration details</p>
+            <p className="text-xs text-caramel/90">{"\n"}</p>
           </div>
 
           <div className="space-y-3">
