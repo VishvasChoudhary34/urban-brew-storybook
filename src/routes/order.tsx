@@ -115,9 +115,7 @@ function OrderEnquiryPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
       <div className="max-w-2xl">
-        <p className="text-xs font-medium uppercase tracking-[0.24em] text-caramel">
-          Demonstration Ordering Interface
-        </p>
+        <p className="text-xs font-medium uppercase tracking-[0.24em] text-caramel">{"\n"}</p>
         <h1 className="mt-3 font-serif text-4xl font-medium text-foreground sm:text-5xl">
           Order Enquiry
         </h1>
