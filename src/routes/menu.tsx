@@ -88,7 +88,7 @@ function MenuPage() {
           to="/order"
           className="inline-flex items-center gap-1.5 font-medium text-primary transition-colors hover:text-caramel"
         >
-          Place a Demo Order Enquiry
+          Place an Order Enquiry
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
