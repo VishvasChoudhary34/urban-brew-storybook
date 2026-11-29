@@ -36,6 +36,7 @@ export interface MenuItem {
   category: MenuCategory;
   price: number;
   description: string;
+  dietary: string;
   image: string;
   alt: string;
   featured?: boolean;
@@ -45,6 +46,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // CATEGORY A: HOT COFFEE (5)
   {
     id: "espresso",
+    dietary: "Plant-based recipe · Caffeine",
     name: "Espresso",
     category: "Hot Coffee",
     price: 99,
@@ -54,6 +56,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "americano",
+    dietary: "Plant-based recipe · Caffeine",
     name: "Americano",
     category: "Hot Coffee",
     price: 129,
@@ -63,6 +66,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "cappuccino",
+    dietary: "Contains milk · Caffeine",
     name: "Cappuccino",
     category: "Hot Coffee",
     price: 159,
@@ -73,6 +77,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "cafe-latte",
+    dietary: "Contains milk · Caffeine",
     name: "Café Latte",
     category: "Hot Coffee",
     price: 169,
@@ -82,6 +87,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "mocha",
+    dietary: "Contains milk · Caffeine",
     name: "Mocha",
     category: "Hot Coffee",
     price: 189,
@@ -93,6 +99,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // CATEGORY B: COLD BEVERAGES (4)
   {
     id: "iced-americano",
+    dietary: "Plant-based recipe · Caffeine",
     name: "Iced Americano",
     category: "Cold Beverages",
     price: 149,
@@ -102,6 +109,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "iced-latte",
+    dietary: "Contains milk · Caffeine",
     name: "Iced Latte",
     category: "Cold Beverages",
     price: 179,
@@ -112,6 +120,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "cold-coffee",
+    dietary: "Typically contains milk · Caffeine",
     name: "Cold Coffee",
     category: "Cold Beverages",
     price: 189,
@@ -121,6 +130,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "caramel-frappe",
+    dietary: "Contains milk · Caffeine",
     name: "Caramel Frappé",
     category: "Cold Beverages",
     price: 219,
@@ -132,6 +142,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // CATEGORY C: TEA (3)
   {
     id: "masala-chai",
+    dietary: "Contains milk · Caffeine",
     name: "Masala Chai",
     category: "Tea",
     price: 89,
@@ -141,6 +152,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "green-tea",
+    dietary: "Plant-based recipe · Caffeine",
     name: "Green Tea",
     category: "Tea",
     price: 99,
@@ -150,6 +162,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "iced-lemon-tea",
+    dietary: "Plant-based recipe · Caffeine",
     name: "Iced Lemon Tea",
     category: "Tea",
     price: 129,
@@ -161,6 +174,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // CATEGORY D: SNACKS (5)
   {
     id: "veg-grilled-sandwich",
+    dietary: "Vegetarian · Contains wheat & milk",
     name: "Veg Grilled Sandwich",
     category: "Snacks",
     price: 169,
@@ -170,6 +184,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "paneer-tikka-sandwich",
+    dietary: "Contains wheat & milk · Mayo may contain egg",
     name: "Paneer Tikka Sandwich",
     category: "Snacks",
     price: 199,
@@ -180,6 +195,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "classic-veg-burger",
+    dietary: "Contains wheat & milk · Bun may contain egg",
     name: "Classic Veg Burger",
     category: "Snacks",
     price: 189,
@@ -189,6 +205,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "peri-peri-fries",
+    dietary: "Spicy · Dip may contain milk or egg",
     name: "Peri Peri Fries",
     category: "Snacks",
     price: 139,
@@ -198,6 +215,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "garlic-bread",
+    dietary: "Vegetarian · Contains wheat & milk",
     name: "Garlic Bread",
     category: "Snacks",
     price: 149,
@@ -209,6 +227,7 @@ export const MENU_ITEMS: MenuItem[] = [
   // CATEGORY E: DESSERTS (4)
   {
     id: "chocolate-brownie",
+    dietary: "Typically contains wheat, milk & egg",
     name: "Chocolate Brownie",
     category: "Desserts",
     price: 149,
@@ -218,6 +237,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "blueberry-cheesecake",
+    dietary: "Typically contains wheat, milk & egg",
     name: "Blueberry Cheesecake",
     category: "Desserts",
     price: 229,
@@ -227,6 +247,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "chocolate-waffle",
+    dietary: "Typically contains wheat, milk & egg",
     name: "Chocolate Waffle",
     category: "Desserts",
     price: 199,
@@ -236,6 +257,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "tiramisu-cup",
+    dietary: "Typically contains wheat, milk & egg · Caffeine",
     name: "Tiramisu Cup",
     category: "Desserts",
     price: 219,

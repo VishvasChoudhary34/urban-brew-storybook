@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
-import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { contactSchema, CONTACT_TOPICS, FOOD_SUPPORT_ISSUES } from "@/data/contact";
 import { CAFE_INFO } from "@/data/cafe";
 
 export const Route = createFileRoute("/contact")({
@@ -25,24 +26,15 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const contactSchema = z.object({
-  fullName: z.string().trim().min(1, "Full name is required.").max(100, "Name is too long."),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Email address is required.")
-    .email("Please enter a valid email address."),
-  phone: z.string().trim().max(25, "Phone number is too long.").optional(),
-  subject: z.string().trim().min(1, "Subject is required.").max(140, "Subject is too long."),
-  message: z.string().trim().min(1, "Message is required.").max(1000, "Message is too long."),
-});
-
 type ContactFormState = {
   fullName: string;
   email: string;
   phone: string;
   subject: string;
   message: string;
+  topic: typeof CONTACT_TOPICS[number];
+  supportIssue: string;
+  orderReference: string;
 };
 
 type ContactErrors = Partial<Record<keyof ContactFormState, string>>;
@@ -53,11 +45,15 @@ const INITIAL_FORM: ContactFormState = {
   phone: "",
   subject: "",
   message: "",
+  topic: "General enquiry",
+  supportIssue: "",
+  orderReference: "",
 };
 
 function ContactPage() {
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<ContactErrors>({});
+  const [submittedTopic, setSubmittedTopic] = useState<string>("General enquiry");
   const [submittedName, setSubmittedName] = useState<string | null>(null);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -77,6 +73,7 @@ function ContactPage() {
     }
     setErrors({});
     setSubmittedName(parsed.data.fullName);
+    setSubmittedTopic(parsed.data.topic);
     setForm(INITIAL_FORM);
   }
 
@@ -151,7 +148,7 @@ function ContactPage() {
           >
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
             <div>
-              <p className="font-medium">Demonstration submission recorded, {submittedName}.</p>
+              <p className="font-medium">{submittedTopic} demonstration recorded, {submittedName}.</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 This is a frontend-only prototype form; no real email has been sent to a café.
               </p>
@@ -160,6 +157,29 @@ function ContactPage() {
         )}
 
         <form onSubmit={handleSubmit} noValidate className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label htmlFor="contact-topic" className="block text-sm font-medium text-foreground">Enquiry Type</label>
+            <select id="contact-topic" value={form.topic} onChange={(e) => { const topic = CONTACT_TOPICS.find((value) => value === e.target.value); if (topic) setForm((f) => ({ ...f, topic })); }} className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground">
+              {CONTACT_TOPICS.map((topic) => <option key={topic}>{topic}</option>)}
+            </select>
+          </div>
+          {form.topic === CONTACT_TOPICS[1] && <>
+            <div>
+              <label htmlFor="support-issue" className="block text-sm font-medium text-foreground">Food-related Issue <span className="text-destructive">*</span></label>
+              <select id="support-issue" required value={form.supportIssue} onChange={(e) => setForm((f) => ({ ...f, supportIssue: e.target.value }))} className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground">
+                <option value="">Choose an issue</option>
+                {FOOD_SUPPORT_ISSUES.map((issue) => <option key={issue}>{issue}</option>)}
+              </select>
+              {errors.supportIssue && <p className="mt-1.5 text-xs text-destructive">{errors.supportIssue}</p>}
+            </div>
+            <div>
+              <label htmlFor="order-reference" className="block text-sm font-medium text-foreground">Order Reference <span className="text-xs text-muted-foreground">(optional)</span></label>
+              <input id="order-reference" value={form.orderReference} onChange={(e) => setForm((f) => ({ ...f, orderReference: e.target.value }))} placeholder="Order number or enquiry reference" className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground" />
+              {errors.orderReference && <p className="mt-1.5 text-xs text-destructive">{errors.orderReference}</p>}
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">For allergy or food-safety concerns, stop consuming the affected food. Seek medical care for symptoms; this demonstration form is not monitored for emergencies.</p>
+          </>}
+
           <div>
             <label htmlFor="contact-name" className="block text-sm font-medium text-foreground">
               Full Name <span className="text-destructive">*</span>
@@ -247,12 +267,12 @@ function ContactPage() {
           </div>
 
           <div className="sm:col-span-2">
-            <button
+            <Button
               type="submit"
               className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-espresso"
             >
               Submit Demonstration Enquiry
-            </button>
+            </Button>
           </div>
         </form>
       </section>

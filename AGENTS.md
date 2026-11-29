@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep enquiry calculations and contact validation in browser-safe data modules so the forms and tests use the same rules; these remain frontend-only demonstrations.
+- Keep dietary notes attached to each menu item and describe them as indicative recipe information, not verified allergen guarantees.

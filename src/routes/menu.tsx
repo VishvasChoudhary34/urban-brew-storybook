@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Leaf } from "lucide-react";
 import { MENU_CATEGORIES, MENU_ITEMS, formatINR, type MenuCategory } from "@/data/menu";
 
 export const Route = createFileRoute("/menu")({
@@ -50,6 +50,8 @@ function MenuPage() {
           photographed individually and priced transparently in Indian Rupees.
         </p>
       </div>
+
+      <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted-foreground">Dietary notes reflect typical recipes, not verified ingredients. Allergens and cross-contact may vary; confirm before ordering, especially for allergies.</p>
 
       {/* Category Filters */}
       <div
@@ -123,6 +125,7 @@ function MenuPage() {
               <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {item.description}
               </p>
+              <p className="mt-4 flex items-start gap-2 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground"><Leaf aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-caramel" />{item.dietary}</p>
             </div>
           </article>
         ))}
