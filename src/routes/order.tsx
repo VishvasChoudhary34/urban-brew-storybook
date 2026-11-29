@@ -278,7 +278,7 @@ function OrderEnquiryPage() {
             type="submit"
             className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-espresso"
           >
-            Submit{"  "}Order Enquiry
+            Submit{"  "}Order
           </button>
         </form>
 
